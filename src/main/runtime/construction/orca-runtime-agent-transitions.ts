@@ -233,6 +233,7 @@ export abstract class OrcaRuntimeWithAgentTransitions extends OrcaRuntimeWithTer
         return dispatchId ? (index?.botOfDispatch(dispatchId) ?? null) : null
       },
       groupRoomOf: (sessionId) => this.botSessions.groupRoomOf(sessionId)?.group.id ?? null,
+      botOfSession: (id) => this.botChatTreeIndex?.botOfSession(id) ?? null,
       workerPane: (paneKey) =>
         this.getAgentStatusOrchestrationContextForPaneKey(paneKey) !== undefined,
       readEveryBot: () => this.botChatTreeIndex?.readEveryBot() !== false
